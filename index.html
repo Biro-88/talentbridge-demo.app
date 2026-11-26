@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#102b46" />
+  <meta name="description" content="TalentBridge connects skilled displaced people with opportunities, mentors and pathways to work." />
+  <title>TalentBridge — Skills Have No Borders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta property="og:title" content="TalentBridge — Skills Have No Borders" />
+  <meta property="og:description" content="Show your skills, prepare for work and find opportunities." />
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to main content</a><div class="scrim" id="scrim"></div>
+  <noscript><p style="padding:20px">TalentBridge needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="TalentBridge home">
+        <span class="brand-mark">T<span>B</span></span>
+        <span class="brand-name">Talent<span>Bridge</span><small>SKILLS HAVE NO BORDERS</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-link" data-view="passport"><span class="nav-icon">▤</span> Talent Passport</button>
+        <button class="nav-link" data-view="credentials"><span class="nav-icon">✓</span> Skills & credentials</button>
+        <button class="nav-link" data-view="readiness"><span class="nav-icon">◎</span> Work readiness</button>
+        <button class="nav-link" data-view="opportunities"><span class="nav-icon">⌕</span> Find opportunities</button>
+        <button class="nav-link" data-view="mentors"><span class="nav-icon">♧</span> Mentorship</button>
+        <button class="nav-link" data-view="learning"><span class="nav-icon">▧</span> Learning hub</button>
+        <button class="nav-link" data-view="impact"><span class="nav-icon">↗</span> Impact</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Your next step starts here</strong>
+          <p>Build your profile, show your skills and discover new pathways.</p>
+          <button class="text-button" data-go="passport">Complete your passport →</button>
+        </div>
+        <div class="sidebar-user">
+          <div class="avatar avatar-small u-ini">BO</div>
+          <div><strong class="u-short">Biro Okwory</strong><small>Candidate account</small></div>
+          <button class="more-button" id="settingsBtn" type="button" aria-label="Settings, text size and data">⚙ Settings</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="main" tabindex="-1">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions">
+          <span class="demo-pill"><i></i> DEMO ENVIRONMENT</span>
+          <button class="help-btn" id="helpBtn" type="button" aria-label="Open the quick tour">? <span class="hb-t">Quick tour</span></button>
+          <div class="top-profile"><div class="avatar avatar-small u-ini">BO</div><span class="u-short">Biro Okwory</span><span class="chevron">⌄</span></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-overview">
+          <div class="welcome-row">
+            <div><div class="eyebrow" id="todayLabel"></div><h1><span id="greeting">Hello</span> <span class="wave">✦</span></h1><p class="subheading">Your experience is valuable. Let’s connect it to your next opportunity.</p></div>
+            <button class="primary-button" data-go="opportunities">Explore opportunities <span>↗</span></button>
+          </div>
+          <div class="hero-banner">
+            <div class="hero-copy"><span class="hero-kicker">YOUR TALENT. YOUR FUTURE.</span><h2>Your skills have no borders.<br><em>Your opportunities shouldn't either.</em></h2><p>Make your experience visible, build confidence and take your next step toward meaningful work.</p><button class="light-button" data-go="passport">View my Talent Passport <span>→</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe">✦</div><div class="float-card card-one">✓ <span>Skills recognized</span></div><div class="float-card card-two">↗ <span>New pathways</span></div><div class="float-card card-three">♡ <span>People who support you</span></div></div>
+          </div>
+          <div class="section-heading"><div><h2>Your progress at a glance</h2><p>Small steps create new possibilities.</p></div><button class="subtle-button" data-go="passport">View profile →</button></div>
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-heading"><div><h3>Recommended for you</h3><p>Opportunities that align with your experience</p></div><button class="subtle-button" data-go="opportunities">See all →</button></div>
+              <div id="overviewJobs" class="compact-list"></div>
+            </section>
+            <section class="panel next-steps" id="nextSteps"></section>
+          </div>
+          <div class="trust-note"><span>ⓘ</span><p><strong>Your information stays in your control.</strong> This demo uses sample information. In a live service, sensitive documents should only be shared with your explicit consent and authorized reviewers.</p></div>
+        </section>
+
+        <section class="view" id="view-passport">
+          <div class="page-heading"><div><div class="eyebrow">YOUR PROFESSIONAL STORY</div><h1>Talent Passport</h1><p class="subheading">A portable profile that helps employers understand what you can do.</p></div><div class="btn-row"><button class="outline-button" id="copyBtn" type="button">Copy summary</button><button class="outline-button" id="printBtn" type="button">Print / save PDF</button><button class="primary-button" id="editProfileBtn" type="button">Edit profile ✎</button></div></div>
+          <div class="passport-layout">
+            <div class="panel passport-card">
+              <div class="passport-cover"><span>TALENTBRIDGE / TALENT PASSPORT</span><span>✦</span></div>
+              <div class="passport-main"><div class="avatar avatar-large u-ini">BO</div><div class="passport-name"><h2 id="pName"></h2><p id="pLine"></p><span class="availability"><i></i> Open to opportunities</span></div><span class="sample-label">SAMPLE PROFILE</span></div>
+              <div class="passport-bio"><h3>Professional summary</h3><p id="pSummary"></p></div>
+              <div class="passport-details"><div><small>EXPERIENCE</small><strong id="pYears"></strong></div><div><small>LANGUAGES</small><strong id="pLang"></strong></div><div><small>LOCATION</small><strong id="pLoc"></strong></div></div>
+              <div class="passport-bio"><h3>Core skills</h3><div class="chips" id="passportSkills"></div></div>
+              <div class="passport-footer"><span>TalentBridge · Skills have no borders</span><span>Profile visibility: <strong>Demo / private</strong></span></div>
+            </div>
+            <aside class="panel passport-side"><h3>Passport strength</h3><div class="donut" id="donut"><div><strong id="passportScore">72%</strong><small>complete</small></div></div><p>A complete profile makes it easier for employers and mentors to understand your strengths.</p><button class="outline-button full" data-go="credentials">Add skills & evidence</button><div class="divider"></div><h3>Profile checklist</h3><div id="passportChecks"></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-credentials">
+          <div class="page-heading"><div><div class="eyebrow">MAKE YOUR EXPERIENCE VISIBLE</div><h1>Skills & credentials</h1><p class="subheading">Bring together your qualifications, practical abilities and evidence of work.</p></div><button class="primary-button" id="addSkillBtn">+ Add a skill</button></div>
+          <div class="notice-banner"><span>ⓘ</span><p><strong>Clear and honest status matters.</strong> A document uploaded here is evidence submitted by you. It is not officially verified until an authorized organization completes a verification process.</p></div>
+          <div class="credentials-grid">
+            <section class="panel"><div class="panel-heading"><div><h3>My skills</h3><p>Skills you have added to your Talent Passport</p></div><span class="tiny-count" id="skillTotal">8 SKILLS</span></div><div id="skillList" class="skill-list"></div></section>
+            <section class="panel"><div class="panel-heading"><div><h3>Qualifications & evidence</h3><p>Keep a record of learning and work samples</p></div></div><div class="upload-zone" id="uploadZone"><div class="upload-symbol">↑</div><strong>Upload supporting evidence</strong><p>Choose a certificate, portfolio sample or reference file.</p><label class="outline-button" for="evidenceInput">Choose a file</label><input type="file" id="evidenceInput" hidden accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" /><small>Demo only: file names are listed locally; files are not sent to a server.</small></div><div id="evidenceList" class="evidence-list"></div></section>
+          </div>
+        </section>
+
+        <section class="view" id="view-readiness">
+          <div class="page-heading"><div><div class="eyebrow">UNDERSTAND YOUR PATHWAY</div><h1>Work readiness</h1><p class="subheading">Explore practical steps that may help you prepare to work in your chosen location.</p></div><span class="location-tag">⌖ Nairobi, Kenya · Demo</span></div>
+          <div class="notice-banner"><span>!</span><p><strong>Guidance, not legal advice.</strong> Work authorization rules depend on individual circumstances and may change. Confirm requirements with official government sources or a qualified adviser before making decisions.</p></div>
+          <div class="readiness-layout">
+            <section class="panel"><div class="panel-heading"><div><h3>My readiness checklist</h3><p>Mark items as you explore or complete them.</p></div><span class="tiny-count" id="readinessCount">1 OF 5 DONE</span></div><div class="readiness-progress"><span id="readinessBar"></span></div><div id="readinessItems"></div></section>
+            <aside class="panel guidance-panel"><div class="guidance-icon">◎</div><h3>Know before you apply</h3><p>Before accepting work, make sure you understand the requirements that apply to your situation.</p><ul><li>Check your current permission and conditions.</li><li>Ask the employer about contracts and compliance.</li><li>Understand payment methods and documentation.</li><li>Keep copies of relevant records securely.</li></ul><div class="resource-link"><strong>Where to seek reliable information</strong><small>Use official government portals, UNHCR and ILO resources, or a qualified legal aid provider.</small><a href="https://help.unhcr.org/" target="_blank" rel="noopener">UNHCR Help portal ↗</a><a href="https://www.ilo.org/" target="_blank" rel="noopener">International Labour Organization ↗</a></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-opportunities">
+          <div class="page-heading"><div><div class="eyebrow">FIND YOUR NEXT STEP</div><h1>Find opportunities</h1><p class="subheading">Explore sample roles matched to your skills and interests.</p></div><span class="demo-tag">SAMPLE OPPORTUNITIES</span></div>
+          <div class="search-panel"><div class="search-input"><span>⌕</span><input id="jobSearch" type="search" placeholder="Search roles, skills or organizations..." /></div><select id="jobType"><option value="all">All work types</option><option>Full-time</option><option>Remote</option><option>Fellowship</option><option>Internship</option></select><select id="jobCategory"><option value="all">All categories</option><option>Technology</option><option>Operations</option><option>Design</option><option>Community</option></select><label class="save-filter"><input type="checkbox" id="savedOnly"> Saved only</label></div>
+          <div class="results-meta"><span id="jobResultCount">6 opportunities</span><span>Sorted by skill relevance</span></div><div class="jobs-grid" id="jobsGrid"></div>
+        </section>
+
+        <section class="view" id="view-mentors">
+          <div class="page-heading"><div><div class="eyebrow">GROW YOUR NETWORK</div><h1>Mentorship & connections</h1><p class="subheading">Learn from professionals who can help you navigate your next career step.</p></div><span class="demo-tag">SAMPLE DIRECTORY</span></div>
+          <div class="mentor-intro"><div><span class="hero-kicker">YOU DON'T HAVE TO FIGURE IT OUT ALONE</span><h2>One conversation can open a new door.</h2><p>Connect with experienced professionals for guidance, feedback and encouragement.</p></div><div class="mentor-decoration">♡</div></div>
+          <div class="section-heading"><div><h2>Mentors you may connect with</h2><p>Demo profiles for the showcase experience</p></div></div><div class="mentor-grid" id="mentorGrid"></div>
+        </section>
+
+        <section class="view" id="view-learning">
+          <div class="page-heading"><div><div class="eyebrow">KEEP BUILDING YOUR SKILLS</div><h1>Learning hub</h1><p class="subheading">Short learning pathways to strengthen your confidence and career options.</p></div></div>
+          <div class="learning-hero"><div><span class="hero-kicker">LEARNING THAT MOVES YOU FORWARD</span><h2>Your next skill could be your next opportunity.</h2><p>Explore practical learning resources and track your progress.</p></div><div class="learning-art">✧</div></div>
+          <div class="learning-grid" id="learningGrid"></div>
+        </section>
+
+        <section class="view" id="view-impact">
+          <div class="page-heading"><div><div class="eyebrow">MEASURE WHAT MATTERS</div><h1>Impact & progress</h1><p class="subheading">A transparent view of the outcomes TalentBridge is designed to support.</p></div><span class="demo-tag">ILLUSTRATIVE DEMO METRICS</span></div>
+          <div class="impact-banner"><span>OUR PURPOSE</span><h2>Talent is everywhere.<br><em>Opportunity should be too.</em></h2><p>TalentBridge supports more inclusive pathways to decent work by making skills visible and reducing barriers between talent and opportunity.</p></div>
+          <div class="impact-stats"><article><span>◎</span><strong>4</strong><small>Core pathways supported</small></article><article><span>♧</span><strong>3</strong><small>Stakeholder groups connected</small></article><article><span>↗</span><strong>5</strong><small>SDGs aligned</small></article><article><span>✧</span><strong>1</strong><small>Shared goal: decent work</small></article></div>
+          <div class="section-heading"><div><h2>Contribution to the Sustainable Development Goals</h2><p>How the platform's design aligns with global priorities</p></div></div>
+          <div class="sdg-grid"><article><b>4</b><h3>Quality education</h3><p>Support skills development, recognition and lifelong learning.</p></article><article><b>8</b><h3>Decent work & economic growth</h3><p>Connect people to fair work pathways and productive employment.</p></article><article><b>10</b><h3>Reduced inequalities</h3><p>Reduce barriers to opportunity for displaced and underserved talent.</p></article><article><b>16</b><h3>Peace, justice & strong institutions</h3><p>Promote transparent processes and access to reliable guidance.</p></article><article><b>17</b><h3>Partnerships for the goals</h3><p>Enable collaboration between talent, employers, mentors and institutions.</p></article></div>
+          <p class="impact-footnote">All figures on this page are illustrative product-design indicators, not measured beneficiaries, verified placements or real-world impact results.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Quick navigation"><button class="bn" type="button" data-go="overview"><span>▦</span>Home</button><button class="bn" type="button" data-go="passport"><span>▤</span>Passport</button><button class="bn" type="button" data-go="opportunities"><span>⌕</span>Roles</button><button class="bn" type="button" data-go="mentors"><span>♧</span>Mentors</button><button class="bn" type="button" id="bnMore"><span>☰</span>More</button></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="profileDialog" class="modal"><form method="dialog" id="profileForm"><div class="modal-head"><div><span class="eyebrow">TALENT PASSPORT</span><h2>Edit your profile</h2></div><button type="button" class="close-modal" aria-label="Close">×</button></div><label>Full name<input name="name" value="Amara Mensah" required /></label><label>Professional headline<input name="headline" value="Digital Operations Specialist" required /></label><label>Location<input name="location" value="Nairobi, Kenya" required /></label><label>Languages<input name="languages" value="English, French" /></label><label>Years of experience<input name="years" type="number" min="0" max="60" value="5" /></label><label>Professional summary<textarea name="summary" rows="4">Organized and adaptable operations professional with 5 years of experience supporting digital projects, coordinating teams and improving administrative workflows.</textarea></label><div class="modal-actions"><button class="outline-button" type="button" id="cancelProfile">Cancel</button><button class="primary-button" type="submit">Save changes</button></div></form></dialog>
+  <dialog id="skillDialog" class="modal"><form method="dialog" id="skillForm"><div class="modal-head"><div><span class="eyebrow">SHOW WHAT YOU CAN DO</span><h2>Add a skill</h2></div><button type="button" class="close-modal" aria-label="Close">×</button></div><label>Skill name<input name="skill" placeholder="e.g. Data analysis" required maxlength="40" /></label><p class="hint">Quick picks:</p><div class="chips" id="skillSuggest"></div><label>Experience level<select name="level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label><div class="modal-actions"><button class="outline-button" type="button" id="cancelSkill">Cancel</button><button class="primary-button" type="submit">Add skill</button></div></form></dialog>
+  <dialog id="jobDialog" class="modal"><div id="jobDialogContent"></div></dialog>
+  <dialog id="tourDialog" class="modal"></dialog>
+  <dialog id="settingsDialog" class="modal"></dialog>
+  <dialog id="courseDialog" class="modal"></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
